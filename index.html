@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecommerce Web Panel</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="output.css" />
+  </head>
+  <body class="bg-gray-100">
+    <header class="bg-white sticky top-0 shadow-lg z-50">
+      <div class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+          <!-- Logo Area -->
+          <div class="flex items-center space-x-2">
+            <i class="fas fa-laptop-code text-2xl text-blue-600"></i>
+            <h1 class="text-gray-800 font-bold text-2xl">TechLand</h1>
+          </div>
+          <!-- Search Bar -->
+          <div class="flex-1 max-w-2xl mx-8">
+            <div class="relative">
+              <input
+                id="searchInput"
+                class="border px-4 py-2 pl-10 border-gray-300 w-full rounded-lg"
+                type="text"
+                placeholder="Search any product.....      (PRESS ESC KEY TO CLEAR THE SEARCH)"
+              />
+              <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+          </div>
+          <!-- Cart User -->
+          <div class="flex items-center space-x-6">
+            <button onclick="toggleCart()" class="relative">
+              <i class="fas fa-shopping-cart text-2xl text-gray-700"></i>
+              <span
+                id="cartCount"
+                class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex justify-center items-center"
+                >0</span
+              >
+            </button>
+            <!-- Button -->
+            <button
+              class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+      <div class="flex gap-8">
+        <!-- Sidebar Filters -->
+        <aside class="bg-white w-64 h-fit rounded-lg shadow p-6">
+          <h2 class="text-xl font-semibold mb-4">Filters</h2>
+
+          <!-- Category Filter -->
+          <div class="mb-6">
+            <h3 class="font-semibold mb-3">Categories</h3>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input
+                  type="checkbox"
+                  class="mr-2"
+                  value="laptop"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>Laptop</span>
+              </label>
+
+              <label class="flex items-center">
+                <input
+                  type="checkbox"
+                  class="mr-2"
+                  value="phone"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>Phones</span>
+              </label>
+
+              <label class="flex items-center">
+                <input
+                  type="checkbox"
+                  class="mr-2"
+                  value="accessory"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>Accessories</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="mb-6">
+            <h3 class="font-semibold mb-3">Price Range</h3>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input
+                  type="radio"
+                  name="price"
+                  value="0-500"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>Under $500</span>
+              </label>
+              <label class="flex items-center">
+                <input
+                  type="radio"
+                  name="price"
+                  value="500-1000"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>$500 - $1000</span>
+              </label>
+              <label class="flex items-center">
+                <input
+                  type="radio"
+                  name="price"
+                  value="1000-2000"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>$1000 - $2000</span>
+              </label>
+              <label class="flex items-center">
+                <input
+                  type="radio"
+                  name="price"
+                  value="2000+"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>Over $2000</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div>
+            <h3 class="font-semibold mb-3">Rating</h3>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input
+                  type="radio"
+                  name="rating"
+                  value="4"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>4★ & above</span>
+              </label>
+              <label class="flex items-center">
+                <input
+                  type="radio"
+                  name="rating"
+                  value="3"
+                  onchange="filterProducts()"
+                  class="mr-2"
+                />
+                <span>3★ & above</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1">
+          <!-- Products Grid -->
+          <div class="mb-6 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">Featured Products</h1>
+            <div class="flex items-center space-x-4">
+              <select
+                onchange="sortProducts()"
+                id="sortSelect"
+                class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="default">Sort by</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Rating</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            id="productsGrid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <!-- Products will be loaded here -->
+          </div>
+
+          <!-- Loading Spinner -->
+          <div id="loadingSpinner" class="text-center py-8 hidden">
+            <div
+              class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"
+            ></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div
+      id="cartSidebar"
+      class="w-96 h-full fixed top-0 right-0 z-50 bg-white shadow-2xl transform translate-x-full transition-transform duration-300"
+    >
+      <div class="p-6 h-full flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-bold">Your Cart</h2>
+          <button
+            onclick="toggleCart()"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <div id="cartItems" class="flex-1 overflow-y-auto">
+          <!-- Cart items will be loaded here -->
+        </div>
+
+        <div class="border-t pt-4">
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-lg font-semibold">Total:</span>
+            <span id="cartTotal" class="text-xl font-bold">$0.00</span>
+          </div>
+          <button
+            onclick="checkout()"
+            class="w-full py-3 bg-green-500 text-white rounded-lg hover:bg-green-700 transition-colors font-semibold"
+          >
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div
+      id="productModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-white w-full max-w-2xl max-h-[90vh] rounded-lg p-6 overflow-y-auto"
+      >
+        <div id="modalContent">
+          <!-- Product details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
