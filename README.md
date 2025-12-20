@@ -6,6 +6,8 @@ A modern, responsive ecommerce web application built with vanilla JavaScript and
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC)
 
+LIVE DEMO: https://techland-ecommerce.vercel.app/
+
 ## 🚀 Features
 
 ### 🛍️ Product Management
